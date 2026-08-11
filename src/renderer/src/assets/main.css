@@ -1,0 +1,62 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, 'Courier New', monospace;
+  --color-devdock-bg: #0a0c10;
+  --color-devdock-panel: #11151c;
+  --color-devdock-soft: #161b24;
+  --color-devdock-border: #1e2530;
+  --color-devdock-accent: #7f77dd;
+  --color-devdock-text: #c9d1d9;
+  --color-devdock-muted: #7d8590;
+  --color-devdock-hover: rgba(255, 255, 255, 0.05);
+}
+
+/* 亮色主题：通过 data-theme 切换（未分层样式优先于 Tailwind theme layer） */
+:root[data-theme='light'] {
+  --color-devdock-bg: #f4f5f7;
+  --color-devdock-panel: #ffffff;
+  --color-devdock-soft: #edeef1;
+  --color-devdock-border: #e2e5ea;
+  --color-devdock-accent: #6d64cf;
+  --color-devdock-text: #1f2430;
+  --color-devdock-muted: #6b7280;
+  --color-devdock-hover: rgba(0, 0, 0, 0.05);
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  width: 100%;
+}
+
+body {
+  margin: 0;
+  overflow: hidden;
+  background: var(--color-devdock-bg);
+  color: var(--color-devdock-text);
+  font-family: var(--font-mono);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 终端网格内允许选择 / 复制文本 */
+.xterm-viewport,
+.xterm-rows {
+  user-select: text;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-devdock-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-devdock-muted);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

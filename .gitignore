@@ -1,0 +1,12 @@
+node_modules/
+dist/
+out/
+release/
+*.log
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# 个人项目配置（含本机路径），不提交；示例见 devdock.config.example.json
+devdock.config.json

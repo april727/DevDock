@@ -1,0 +1,18 @@
+{
+  "projects": [
+    {
+      "id": "myapp",
+      "name": "MyApp",
+      "path": "D:/Projects/myapp",
+      "command": "npm run dev",
+      "port": 3000,
+      "color": "#7F77DD",
+      "autoStart": false
+    }
+  ],
+  "layout": {
+    "primaryId": null,
+    "primaryRatio": 0.6
+  },
+  "profiles": []
+}

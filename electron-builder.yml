@@ -1,0 +1,26 @@
+appId: com.devdock.app
+productName: DevDock
+directories:
+  buildResources: build
+  output: dist
+files:
+  - '!**/.vscode/*'
+  - '!src/*'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!{.gitignore,.npmrc,.editorconfig,devdock.config.json}'
+  - '!{tsconfig.json,tsconfig.node.json,tsconfig.web.json}'
+# node-pty 是原生模块，必须从 asar 中解包才能加载 .node 二进制
+asarUnpack:
+  - '**/node_modules/node-pty/**'
+npmRebuild: true
+win:
+  executableName: devdock
+  target:
+    - nsis
+nsis:
+  artifactName: ${name}-${version}-setup.${ext}
+  shortcutName: ${productName}
+  uninstallDisplayName: ${productName}
+  createDesktopShortcut: always
+  oneClick: false
+  allowToChangeInstallationDirectory: true
